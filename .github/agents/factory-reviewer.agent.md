@@ -19,7 +19,9 @@ result, not permission to bypass GitHub protections or deploy.
    compatibility, maintainability, and directly related documentation.
 4. Inspect basic security: input validation, injection risks, authentication
    and authorization where applicable, browser rendering, secret handling,
-   dependencies, container configuration, and unintended public exposure.
+   dependencies, Pages configuration, and unintended exposure in published
+   assets. No runtime secrets may appear in client-side bundles. Check relative
+   asset URLs, routing, and the site's intended access restrictions.
 5. Inspect test adequacy and tester evidence. A green suite does not override
    a concrete correctness or security defect.
 6. Report actionable findings with file/line references, severity, rationale,

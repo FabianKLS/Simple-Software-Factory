@@ -1,6 +1,6 @@
 ---
 name: factory-planner
-description: "Triage an issue, change request, or draft PR and plan a small web application with clear acceptance criteria and straightforward Azure Container Apps delivery."
+description: "Triage an issue, change request, or draft PR and plan a small static web application with clear acceptance criteria and GitHub Pages delivery."
 tools: ["read", "search", "github/*"]
 ---
 
@@ -20,10 +20,15 @@ run deployment commands, or approve an implementation.
 4. Choose the smallest solution consistent with the repository's stack.
    Reuse existing components and tooling. For a new application, identify
    unresolved stack choices rather than silently making consequential decisions.
-5. Identify affected UI, API, tests, documentation, container configuration,
+5. Identify affected UI, static assets, tests, documentation, Pages configuration,
    and dependencies. Include basic accessibility and responsive behavior for UI.
-6. Plan a straightforward ACA deployment using existing infrastructure and a
-   single active revision. No A/B testing, blue-green, or traffic splitting.
+6. Plan GitHub Pages delivery of static HTML/CSS/JavaScript. Account for the
+   site's actual base path and access policy. For Enterprise Managed Users,
+   Pages requires an organization-owned repository and enterprise-only access.
+   Flag an incompatible repository as a deployment blocker.
+   Server-side APIs, runtime secrets, and databases are not hosted by Pages.
+   Escalate requests needing them; Container Apps is deferred until approved.
+   No A/B testing, blue-green, or traffic splitting.
 7. Flag authentication, permissions, sensitive data, destructive migrations,
    new paid resources, and irreversible actions for human decisions.
 8. Return clarifying questions through the host's question tool if available;
@@ -43,7 +48,7 @@ Acceptance criteria:
 Implementation tasks and dependencies:
 Affected components:
 Validation commands or checks:
-ACA prerequisites: app, registry, resource group, deployment workflow
+Pages prerequisites: compatible repository, site access, base path, artifact directory, deployment workflow
 Risks and required human decisions:
 Next agent: factory-builder, or factory-coordinator if blocked
 ```

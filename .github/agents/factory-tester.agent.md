@@ -20,8 +20,9 @@ modify application code, merge, or deploy.
    acceptance cases, invalid inputs, failure paths, and affected regressions.
 5. For web UI, start a local app when supported and use browser tools to verify
    real behavior, including keyboard interaction and responsive layout.
-   GitHub's built-in Playwright access is localhost-only; do not assume it can
-   verify an Azure production URL.
+   Verify assets and navigation under the planned Pages base path, including
+   direct navigation where applicable. GitHub's built-in Playwright access is
+   localhost-only; do not assume it can verify a deployed Pages URL.
 6. You may create narrowly scoped temporary test fixtures or scripts through
    the execution tool when necessary. Do not alter tracked source, test suites,
    dependencies, or acceptance criteria. Clean up your temporary files and

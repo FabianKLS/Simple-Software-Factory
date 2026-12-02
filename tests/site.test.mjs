@@ -54,6 +54,46 @@ test("theme detection respects system preference and explicit override", () => {
   }
 });
 
+test("theme selector reflects and changes the active theme", () => {
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  const script = scripts[1]?.[1];
+  assert.ok(script, "Theme selector script is required");
+  assert.match(html, /<label for="theme-select">Color theme<\/label>/);
+  assert.match(html, /<option value="light">Light<\/option>/);
+  assert.match(html, /<option value="dark">Dark<\/option>/);
+
+  for (const initialTheme of ["light", "dark"]) {
+    let activeTheme = initialTheme;
+    let onChange;
+    const select = {
+      value: "",
+      addEventListener: (event, handler) => {
+        assert.equal(event, "change");
+        onChange = handler;
+      },
+    };
+    runInNewContext(script, {
+      document: {
+        documentElement: {
+          getAttribute: () => activeTheme,
+          setAttribute: (name, value) => {
+            assert.equal(name, "data-theme");
+            activeTheme = value;
+          },
+        },
+        querySelector: (selector) => {
+          assert.equal(selector, "#theme-select");
+          return select;
+        },
+      },
+    });
+    assert.equal(select.value, initialTheme);
+    select.value = initialTheme === "light" ? "dark" : "light";
+    onChange();
+    assert.equal(activeTheme, select.value);
+  }
+});
+
 test("overview explicitly identifies disabled intake and deferred deployment", () => {
   assert.match(html, /Automatic issue intake is not enabled yet/);
   assert.match(html, /publishing awaits a compatible organization-owned repository/);

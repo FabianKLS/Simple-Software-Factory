@@ -85,6 +85,16 @@
     h3 { margin: 8px 0; font-size: 1.2rem; }
     p { margin: 12px 0; }
     .intro { max-width: 720px; font-size: 1.2rem; color: var(--cp-text-muted); }
+    .theme-control { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+    .theme-control select {
+      padding: 6px 10px;
+      border: 1px solid var(--cp-border-strong);
+      border-radius: 6px;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      font: inherit;
+    }
+    .theme-control select:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 3px; }
     nav { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; }
     section { margin-bottom: 48px; }
     .notice { padding: 20px 24px; background: var(--cp-accent-soft); border-left: 4px solid var(--cp-accent); border-radius: 0.625rem; }
@@ -106,6 +116,13 @@
     <p class="eyebrow">Six roles. One delivery flow.</p>
     <h1>Software Factory Demo</h1>
     <p class="intro">A lightweight example of agents collaborating to turn an issue into a checked static web solution. The focus is clear handoffs, independent evaluation, and visible outcomes.</p>
+    <div class="theme-control">
+      <label for="theme-select">Color theme</label>
+      <select id="theme-select">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
     <nav aria-label="Page sections">
       <a href="#roles">Agent roles</a>
       <a href="#workflow">Delivery flow</a>
@@ -185,5 +202,12 @@
   <footer>
     <p>Simple collaboration, explicit evidence, and no A/B testing or blue-green promotion.</p>
   </footer>
+  <script>
+    const themeSelect = document.querySelector("#theme-select");
+    themeSelect.value = document.documentElement.getAttribute("data-theme");
+    themeSelect.addEventListener("change", () => {
+      document.documentElement.setAttribute("data-theme", themeSelect.value);
+    });
+  </script>
 </body>
 </html>

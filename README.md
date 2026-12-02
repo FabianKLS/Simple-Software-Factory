@@ -37,6 +37,10 @@ New issue -> Coordinator -> Planner -> Builder -> Tester + Reviewer
 The coordinator allows two repair rounds, then escalates unresolved findings.
 Questions, duplicates, and unclear issues receive triage rather than invented
 code changes. A changed candidate commit requires renewed checks and approval.
+Every agent adds a short comment to the original issue before each handoff or
+final response: agent name, work performed, result, evidence, and next step.
+This includes failures, blockers, and repair rounds. Missing issue-write access
+is reported explicitly with the unposted comment for the caller to publish.
 
 The first version supports static HTML, CSS, and JavaScript. GitHub Pages does
 not run server-side APIs, databases, or runtime secrets. Azure Container Apps,
@@ -122,7 +126,12 @@ assignment, mention, or template.
 Follow .github/agents/factory-coordinator.agent.md. Invoke factory-planner,
 factory-builder, factory-tester, and factory-reviewer in separate contexts.
 Preserve the original acceptance criteria and record handoffs, the exact
-candidate commit, test evidence, review findings, and blockers in the issue or PR.
+candidate commit, test evidence, review findings, and blockers in the original
+issue. Every agent must append a short comment with its name, work performed,
+result, evidence, and next step before each handoff or final response, including
+failures, blockers, and repair rounds. Return posted comment URLs. If posting
+is unavailable or fails, report the audit-trail blocker and return the unposted
+comment for the caller to publish; never claim it was posted.
 
 If separate agent execution or a required tool is unavailable, report BLOCKED;
 do not impersonate all roles in one context. Triage questions and duplicates.
@@ -214,8 +223,9 @@ Acceptance criteria:
 Verify each stage:
 
 - A cloud session starts without a label, assignment, or mention.
-- Planning, implementation, independent testing, and review leave evidence in
-  the issue or PR. Missing permissions or unclear requirements produce blockers.
+- Every agent leaves a short activity comment on the original issue, including
+  evidence and the next step. Failures, blockers, and repair rounds remain in
+  the audit trail. Missing permissions or unclear requirements produce blockers.
 - The PR passes CI, and a human authorizes the release candidate and merges
   only after the configured prerequisites are satisfied.
 - The Pages workflow deploys the authorized release, respecting any environment

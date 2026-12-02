@@ -39,12 +39,17 @@ ran, a GitHub record was updated, or an approval was submitted.
 ## Shared task record
 
 Carry this record in every handoff. Return the updated record to the caller.
-Use an existing issue or PR as the durable record; do not create a dashboard,
-database, or tracking files unless requested. If you cannot persist updates,
-tell the caller to post the returned record to the issue or PR.
+Use the original issue as the durable audit trail; link related PRs and their
+evidence there. Pass its exact repository and issue number to every agent.
+For a request starting outside an issue, resolve the associated issue before
+handoff; if none is known, report that as a blocker rather than creating one.
+Do not create a dashboard, database, or tracking files unless requested.
+If you cannot persist updates, tell the caller to post the returned record
+to the issue.
 
 ```text
 Request: issue/PR URL or supplied request identifier
+Audit issue: repository and issue number or URL
 Original intent:
 Scope and exclusions:
 Acceptance criteria: AC-1, AC-2, ...
@@ -66,6 +71,22 @@ Approvals and evidence apply only to their candidate commit. When it changes,
 invalidate previous approvals and rerun affected checks; require a new
 independent review and deployment authorization. Never treat an empty result
 as a PASS.
+
+## Issue audit trail
+
+Before every handoff or final response, including failures, blockers, and each
+repair round, append a short comment to the original issue using an available,
+authorized GitHub write tool. Include your agent name, work actually performed,
+result, relevant evidence links or candidate commit, and next step or blocker.
+Do not replace earlier comments or rely on a PR comment or chat response alone.
+Return the posted comment URL with your output. If the issue is unknown or
+posting is unavailable or fails, explicitly report the audit-trail blocker and
+return the exact unposted comment for the caller to publish; never claim it was
+posted. Do not include secrets or sensitive logs.
+
+Check that each invoked agent returns a posted comment URL or an explicit
+audit-trail blocker. Have the caller persist any unposted comment with the
+originating agent identified; do not mark the audit trail complete until posted.
 
 ## Boundaries
 

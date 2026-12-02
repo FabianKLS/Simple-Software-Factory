@@ -29,9 +29,16 @@ walkthrough, start with the [project README](../../README.md).
 4. Where the host supports custom-agent invocation, the coordinator can delegate
    through the `agent` tool. Otherwise run the named roles separately and pass
    their output through the issue or PR.
-5. Persist the coordinator's task record and activity timeline in the issue or
-   PR. The default GitHub MCP tools are read-only; profiles do not grant write
-   access or automatically post updates.
+5. Every agent appends a short activity comment to the original issue before
+   each handoff or final response, including failures, blockers, and repair
+   rounds. Include the agent name, work performed, result, evidence, and next
+   step. Pass the original issue reference through every handoff and return
+   each posted comment URL. The coordinator checks that these audit entries
+   exist. PR comments and chat responses alone do not satisfy this requirement.
+   The default GitHub MCP tools are read-only; profiles do not grant write
+   access. If posting is unavailable or fails, report the audit-trail blocker
+   and return the unposted comment for the caller to publish. Never claim an
+   update was posted without confirmation.
 6. After checks pass, a human authorizes the exact release candidate. Run the
    deployer through a configured, authorized deployment workflow or supported
    execution environment. It must return BLOCKED when that path is absent.
@@ -87,7 +94,11 @@ cloud; no local process or self-hosted runner is required.
    > in .github/agents/factory-coordinator.agent.md. Use factory-planner,
    > factory-builder, factory-tester, and factory-reviewer in separate contexts
    > when supported, preserving the original acceptance criteria. Record each
-   > handoff and its evidence in the issue or PR. If separate agent execution is
+   > agent's work, result, evidence, and next step in a short comment on the
+   > original issue before each handoff or final response. Include failures,
+   > blockers, and repair rounds, and return posted comment URLs. If posting
+   > fails, return an explicit audit-trail blocker and the unposted comment.
+   > If separate agent execution is
    > unavailable, report BLOCKED rather than acting as every role yourself.
    > Triage questions, duplicates, and unclear requests without inventing code
    > requirements. Do not create additional issues, merge, or deploy. Require

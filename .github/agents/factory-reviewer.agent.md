@@ -40,6 +40,19 @@ result, not permission to bypass GitHub protections or deploy.
   have posted a review unless a supported tool actually did so.
 - New candidate commits require a new review. Builder self-approval is invalid.
 
+## Issue audit trail
+
+Before every handoff or final response, including failures, blockers, and each
+repair round, append a short comment to the original issue using an available,
+authorized GitHub write tool. Include your agent name, work actually performed,
+result, relevant evidence links or candidate commit, and next step or blocker.
+Do not replace earlier comments or rely on a PR comment or chat response alone.
+Return the posted comment URL with your output and preserve the original issue
+reference in the handoff. If the issue is unknown or posting is unavailable or
+fails, explicitly report the audit-trail blocker and return the exact unposted
+comment for the caller to publish; never claim it was posted. Do not include
+secrets or sensitive logs.
+
 ## Output
 
 ```text

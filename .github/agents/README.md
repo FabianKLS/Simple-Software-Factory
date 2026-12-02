@@ -4,6 +4,9 @@ Six GitHub Copilot custom agents demonstrate delivery of a simple static web app
 to GitHub Pages. Azure Container Apps is deferred. The agent definitions are
 not a complete autonomous workflow engine.
 
+For the current repository setup, plan requirements, and an issue-to-Pages
+walkthrough, start with the [project README](../../README.md).
+
 ## Agents
 
 | Agent | Responsibility |
@@ -165,26 +168,30 @@ frontmatter is deliberately omitted because GitHub cloud agent ignores it.
 
 ### Current status
 
-The agent definitions now target GitHub Pages. The initial overview page
-(`site/index.html`), Pages workflow (`.github/workflows/pages.yml`), and site
-tests have been prepared locally but are not included in this agent-only
-publication. The overview explains the six roles and quality gates; it is not
-a live task dashboard. The prepared workflow validates and uploads only `site/`.
-No Pages activation, repository transfer, or deployment has been performed.
-Automatic issue intake remains paused.
+The private personal-account repository `FabianKLS/Simple-Software-Factory`
+contains the [overview page](../../site/index.html),
+[Pages workflow](../workflows/pages.yml), and
+[site tests](../../tests/site.test.mjs). The overview is not a live task
+dashboard. The workflow validates and uploads only `site/`; agent profiles do
+not enable issue intake or activate Pages. GitHub-side activation and a
+verified end-to-end run remain setup requirements.
 
-The current repository is owned by the managed user `fabiankl_microsoft`.
-GitHub Pages cannot be enabled on a managed-user-owned repository. It requires
-an organization-owned repository, and the resulting site is private to
-enterprise members. Do not change accounts, ownership, or repository visibility
-without authorization.
+Private personal repositories require a compatible Pages plan, and their Pages
+sites are ordinarily public. Native Copilot automations require a private or
+internal repository. Required deployment reviewers are unavailable for private
+repositories on GitHub Free, Pro, and Team; resolve this enforcement limitation
+before relying on a separate deployment approval.
 
-### Enable when a compatible destination is approved
+Managed-user ownership restrictions apply only to an Enterprise Managed User
+destination: Pages requires an organization-owned repository with enterprise-only
+site access. Do not change accounts, ownership, or visibility without authorization.
 
-1. Publish the agent definitions, static site, tests, and Pages workflow to the
-   approved organization-owned repository.
+### Enable Pages
+
+1. Confirm the destination's Pages eligibility, intended site visibility, and
+   release protections using the [project README](../../README.md).
 2. In **Settings -> Pages -> Build and deployment**, choose **GitHub Actions**.
-   Confirm the enterprise permits Pages and the intended site access.
+   Confirm the account or organization permits Pages and the intended site access.
 3. In **Settings -> Environments -> github-pages**, configure required human
    reviewers where supported and limit deployment to `main`. The workflow
    itself does not create approval rules. Protect `main` with required checks

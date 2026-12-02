@@ -61,6 +61,8 @@ current setup instructions, and update that messaging when deployment is verifie
 
 ## Configure GitHub
 
+Track the remaining work in the [GitHub setup checklist](SETUP-TODO.md).
+
 These steps target
 [`FabianKLS/Simple-Software-Factory`](https://github.com/FabianKLS/Simple-Software-Factory),
 a private, personal-account repository.

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple software factory: six agents collaborate to deliver static web solutions with independent checks.">
+  <title>Software Factory Demo</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font: 1rem/1.6 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    a { color: var(--cp-link); text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 4px; }
+    .skip { position: absolute; left: 16px; top: -80px; padding: 8px; background: var(--cp-surface); }
+    .skip:focus { top: 16px; }
+    header, main, footer { max-width: 1080px; margin: auto; padding: 32px 24px; }
+    header { padding-top: 64px; }
+    .eyebrow { color: var(--cp-accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; margin: 16px 0; }
+    h2 { font-size: 1.75rem; line-height: 1.3; }
+    h3 { margin: 8px 0; font-size: 1.2rem; }
+    p { margin: 12px 0; }
+    .intro { max-width: 720px; font-size: 1.2rem; color: var(--cp-text-muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; }
+    section { margin-bottom: 48px; }
+    .notice { padding: 20px 24px; background: var(--cp-accent-soft); border-left: 4px solid var(--cp-accent); border-radius: 0.625rem; }
+    .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    article { padding: 24px; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; }
+    article p { color: var(--cp-text-muted); }
+    .number { color: var(--cp-accent); font-weight: 700; }
+    .flow { padding: 20px 24px 20px 48px; background: var(--cp-surface); border: 1px solid var(--cp-border); border-radius: 16px; }
+    .flow li { padding: 8px; }
+    .checks li { margin-bottom: 12px; }
+    footer { border-top: 1px solid var(--cp-border); color: var(--cp-text-muted); }
+    @media (max-width: 760px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .roles { grid-template-columns: 1fr; } header, main, footer { padding: 24px 16px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <p class="eyebrow">Six roles. One delivery flow.</p>
+    <h1>Software Factory Demo</h1>
+    <p class="intro">A lightweight example of agents collaborating to turn an issue into a checked static web solution. The focus is clear handoffs, independent evaluation, and visible outcomes.</p>
+    <nav aria-label="Page sections">
+      <a href="#roles">Agent roles</a>
+      <a href="#workflow">Delivery flow</a>
+      <a href="#checks">Quality gates</a>
+      <a href="#deployment">Deployment</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="notice" aria-label="Current setup status">
+      <strong>Overview, not a live dashboard.</strong>
+      <p>Automatic issue intake is not enabled yet. GitHub Pages is the initial deployment target, but publishing awaits a compatible organization-owned repository. Azure Container Apps will be considered later.</p>
+    </section>
+    <section id="roles" aria-labelledby="roles-heading">
+      <h2 id="roles-heading">The six agents</h2>
+      <div class="roles">
+        <article data-agent="factory-coordinator">
+          <span class="number">01 / Coordinate</span>
+          <h3>Coordinator</h3>
+          <p>Routes work, tracks evidence, enforces gates, and escalates blockers. It cannot waive a failed check.</p>
+        </article>
+        <article data-agent="factory-planner">
+          <span class="number">02 / Define</span>
+          <h3>Triage and planner</h3>
+          <p>Clarifies intent, scope, and measurable acceptance criteria. Questions and duplicates need not become code changes.</p>
+        </article>
+        <article data-agent="factory-builder">
+          <span class="number">03 / Implement</span>
+          <h3>Builder</h3>
+          <p>Creates the static web solution, developer tests, and documentation. It cannot approve its own work.</p>
+        </article>
+        <article data-agent="factory-tester">
+          <span class="number">04 / Verify</span>
+          <h3>Independent tester</h3>
+          <p>Tests the original acceptance criteria, failure paths, and regressions in a separate context.</p>
+        </article>
+        <article data-agent="factory-reviewer">
+          <span class="number">05 / Challenge</span>
+          <h3>Independent reviewer</h3>
+          <p>Checks correctness, maintainability, basic security, and whether the change stays within scope.</p>
+        </article>
+        <article data-agent="factory-deployer">
+          <span class="number">06 / Deliver</span>
+          <h3>Deployer</h3>
+          <p>Uses the authorized GitHub Pages workflow and verifies the published result. Deployment alone is not acceptance proof.</p>
+        </article>
+      </div>
+    </section>
+    <section id="workflow" aria-labelledby="workflow-heading">
+      <h2 id="workflow-heading">From issue to verified result</h2>
+      <ol class="flow">
+        <li><strong>Issue opened:</strong> intended automatic intake covers every new issue, with no required label or assignment.</li>
+        <li><strong>Triage and plan:</strong> agree on acceptance criteria or ask for clarification.</li>
+        <li><strong>Build:</strong> implement the approved static solution and prepare a PR.</li>
+        <li><strong>Test and review:</strong> independent agents evaluate the same candidate commit.</li>
+        <li><strong>Repair if needed:</strong> allow two repair rounds, then escalate unresolved findings.</li>
+        <li><strong>Authorize and deploy:</strong> satisfy human approval and repository checks before Pages deployment.</li>
+        <li><strong>Verify:</strong> check the actual published application before marking delivery complete.</li>
+      </ol>
+    </section>
+    <section id="checks" aria-labelledby="checks-heading">
+      <h2 id="checks-heading">Checks and balances</h2>
+      <ul class="checks">
+        <li>Producer and evaluator work in separate contexts.</li>
+        <li>Tests and approvals identify the exact candidate commit; changed candidates require renewed checks.</li>
+        <li>Missing evidence and unavailable tools are blockers, not successful outcomes.</li>
+        <li>Repository rules and workflow permissions enforce controls; prompts alone do not.</li>
+        <li>The issue or PR records handoffs, findings, repair attempts, and deployment evidence.</li>
+      </ul>
+    </section>
+    <section id="deployment" aria-labelledby="deployment-heading">
+      <h2 id="deployment-heading">Static first, cloud hosted</h2>
+      <p>GitHub Pages serves HTML, CSS, and JavaScript. No container, server-side API, runtime secret, or database is part of this first version.</p>
+      <p>The deployment workflow runs on GitHub-hosted runners after approved changes reach the main branch. PRs run site checks only. Human deployment approval must be configured in the GitHub environment.</p>
+      <p>For Enterprise Managed Users, Pages requires an organization-owned repository and is accessible only to enterprise members. A compatible destination has not been chosen yet.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Simple collaboration, explicit evidence, and no A/B testing or blue-green promotion.</p>
+  </footer>
+</body>
+</html>
